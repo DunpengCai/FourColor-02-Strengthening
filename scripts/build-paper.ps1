@@ -6,15 +6,16 @@ $PSNativeCommandUseErrorActionPreference = $false
 $root = Split-Path -Parent $PSScriptRoot
 $output = (New-Item -ItemType Directory -Path $OutputDirectory).FullName
 $build = (New-Item -ItemType Directory -Path (Join-Path $output 'typeset')).FullName
-$latexmk = (Get-Command latexmk -CommandType Application).Source
-$pdftoppm = (Get-Command pdftoppm -CommandType Application).Source
-$pdfinfo = (Get-Command pdfinfo -CommandType Application).Source
-$pdftotext = (Get-Command pdftotext -CommandType Application).Source
+$latexmk = (Get-Command latexmk -CommandType Application | Select-Object -First 1).Source
+$pdftoppm = (Get-Command pdftoppm -CommandType Application | Select-Object -First 1).Source
+$pdfinfo = (Get-Command pdfinfo -CommandType Application | Select-Object -First 1).Source
+$pdftotext = (Get-Command pdftotext -CommandType Application | Select-Object -First 1).Source
 $ledger = Join-Path $output 'commands.jsonl'
 
 function Run-PaperStep {
     param([string] $Program, [string[]] $Arguments, [string] $LogName)
     $started = Get-Date -Format o
+    New-Item -ItemType File -Path (Join-Path $output $LogName) | Out-Null
     & $Program @Arguments 2>&1 | ForEach-Object { "$_" } |
         Set-Content -LiteralPath (Join-Path $output $LogName) -Encoding utf8
     $code = $LASTEXITCODE

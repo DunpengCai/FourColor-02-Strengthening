@@ -98,6 +98,9 @@ $report | Set-Content -LiteralPath (Join-Path $assets $reportName) -Encoding utf
 $logsStage = (New-Item -ItemType Directory -Path (Join-Path $root 'logs-stage')).FullName
 Copy-Item -LiteralPath $verification -Destination $logsStage -Recurse
 Copy-Item -LiteralPath $identityPath -Destination $logsStage
+if (Test-Path -LiteralPath (Join-Path $root 'greedy-trap-search.log')) {
+    Copy-Item -LiteralPath (Join-Path $root 'greedy-trap-search.log') -Destination $logsStage
+}
 $paperLogs = (New-Item -ItemType Directory -Path (Join-Path $logsStage 'paper')).FullName
 Get-ChildItem -LiteralPath $paper -File | Where-Object Extension -ne '.pdf' |
     Copy-Item -Destination $paperLogs
