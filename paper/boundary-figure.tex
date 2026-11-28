@@ -1,0 +1,22 @@
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[x=0.85cm,y=0.85cm,vertex/.style={
+      draw, circle, minimum size=5.7mm, inner sep=0pt, font=\small}]
+    \foreach \offset/\leftColor/\centerColor/\result in
+      {0/3/?/{No extension},6/0/3/{Center takes color 3}} {
+      \begin{scope}[xshift=\offset*0.85cm]
+        \node[vertex,fill=black!7] (center) at (0,0) {\centerColor};
+        \node[vertex] (zero) at (0,1) {0};
+        \node[vertex] (one) at (1,0) {1};
+        \node[vertex] (two) at (0,-1) {2};
+        \node[vertex] (left) at (-1,0) {\leftColor};
+        \foreach \leaf in {zero,one,two,left}
+          \draw (center) -- (\leaf);
+        \node[font=\small] at (0,-1.75) {\result};
+      \end{scope}
+    }
+  \end{tikzpicture}
+  \caption{The same star with two proper leaf precolorings.
+  The numbers denote palette values, and the shaded vertex is the center.}
+  \label{fig:star}
+\end{figure}

@@ -1,0 +1,117 @@
+import FourColorStrengthening
+import FourColorStrengthening.AuditCommands
+
+set_option pp.universes true
+set_option pp.explicit true
+
+#print FourColorStrengthening.GraphEncoding
+#print FourColorStrengthening.GraphEncoding.toSimpleGraph
+#print FourColorStrengthening.GraphEncoding.decode
+#print FourColorStrengthening.Valid4
+#print FourColorStrengthening.check4
+#print FourColorStrengthening.candidates
+#print FourColorStrengthening.solve4
+#print FourColorStrengthening.ProperOn
+#print FourColorStrengthening.usedAt
+#print FourColorStrengthening.extendOne
+#print FourColorStrengthening.Admissible
+#print FourColorStrengthening.extendAlong
+#print FourColorStudy.IsPlaneEmbeddable
+#print FourColorStudy.GraphFourColorStatement
+
+#check @FourColorStrengthening.GraphEncoding.adj_of_mem
+#print axioms FourColorStrengthening.GraphEncoding.adj_of_mem
+#audit_strengthening FourColorStrengthening.GraphEncoding.adj_of_mem
+
+#check @FourColorStrengthening.check4_spec
+#print axioms FourColorStrengthening.check4_spec
+#audit_strengthening FourColorStrengthening.check4_spec
+
+#check @FourColorStrengthening.mem_candidates
+#print axioms FourColorStrengthening.mem_candidates
+#audit_strengthening FourColorStrengthening.mem_candidates
+
+#check @FourColorStrengthening.candidates_length
+#print axioms FourColorStrengthening.candidates_length
+#audit_strengthening FourColorStrengthening.candidates_length
+
+#check @FourColorStrengthening.solve4_sound
+#print axioms FourColorStrengthening.solve4_sound
+#audit_strengthening FourColorStrengthening.solve4_sound
+
+#check @FourColorStrengthening.solve4_complete
+#print axioms FourColorStrengthening.solve4_complete
+#audit_strengthening FourColorStrengthening.solve4_complete
+
+#check @FourColorStrengthening.solve4_none_iff
+#print axioms FourColorStrengthening.solve4_none_iff
+#audit_strengthening FourColorStrengthening.solve4_none_iff
+
+#check @FourColorStrengthening.encodeColors_valid
+#print axioms FourColorStrengthening.encodeColors_valid
+#audit_strengthening FourColorStrengthening.encodeColors_valid
+
+#check @FourColorStrengthening.valid4_exists_iff_colorable
+#print axioms FourColorStrengthening.valid4_exists_iff_colorable
+#audit_strengthening FourColorStrengthening.valid4_exists_iff_colorable
+
+#check @FourColorStrengthening.solve4_none_iff_not_colorable
+#print axioms FourColorStrengthening.solve4_none_iff_not_colorable
+#audit_strengthening FourColorStrengthening.solve4_none_iff_not_colorable
+
+#check @FourColorStrengthening.mem_usedAt
+#print axioms FourColorStrengthening.mem_usedAt
+#audit_strengthening FourColorStrengthening.mem_usedAt
+
+#check @FourColorStrengthening.usedAt_card_le
+#print axioms FourColorStrengthening.usedAt_card_le
+#audit_strengthening FourColorStrengthening.usedAt_card_le
+
+#check @FourColorStrengthening.exists_unused_iff
+#print axioms FourColorStrengthening.exists_unused_iff
+#audit_strengthening FourColorStrengthening.exists_unused_iff
+
+#check @FourColorStrengthening.update_properOn_insert
+#print axioms FourColorStrengthening.update_properOn_insert
+#audit_strengthening FourColorStrengthening.update_properOn_insert
+
+#check @FourColorStrengthening.extend_one_iff
+#print axioms FourColorStrengthening.extend_one_iff
+#audit_strengthening FourColorStrengthening.extend_one_iff
+
+#check @FourColorStrengthening.extendOne_sound
+#print axioms FourColorStrengthening.extendOne_sound
+#audit_strengthening FourColorStrengthening.extendOne_sound
+
+#check @FourColorStrengthening.extendOne_complete
+#print axioms FourColorStrengthening.extendOne_complete
+#audit_strengthening FourColorStrengthening.extendOne_complete
+
+#check @FourColorStrengthening.extendOne_of_at_most_three
+#print axioms FourColorStrengthening.extendOne_of_at_most_three
+#audit_strengthening FourColorStrengthening.extendOne_of_at_most_three
+
+#check @FourColorStrengthening.extendAlong_of_admissible
+#print axioms FourColorStrengthening.extendAlong_of_admissible
+#audit_strengthening FourColorStrengthening.extendAlong_of_admissible
+
+#check @FourColorStrengthening.BoundaryExamples.star_precolor_is_proper
+#print axioms FourColorStrengthening.BoundaryExamples.star_precolor_is_proper
+#audit_strengthening FourColorStrengthening.BoundaryExamples.star_precolor_is_proper
+
+#check @FourColorStrengthening.BoundaryExamples.star_all_four_obstruction
+#print axioms FourColorStrengthening.BoundaryExamples.star_all_four_obstruction
+#audit_strengthening FourColorStrengthening.BoundaryExamples.star_all_four_obstruction
+
+#check @FourColorStrengthening.BoundaryExamples.star_executable_boundary
+#print axioms FourColorStrengthening.BoundaryExamples.star_executable_boundary
+#audit_strengthening FourColorStrengthening.BoundaryExamples.star_executable_boundary
+
+#check @FourColorStrengthening.solve4_planar
+#print axioms FourColorStrengthening.solve4_planar
+#audit_strengthening FourColorStrengthening.solve4_planar
+
+#check @FourColorStudy.fourColorGraph
+#print axioms FourColorStudy.fourColorGraph
+#audit_strengthening FourColorStudy.fourColorGraph
+

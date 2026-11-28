@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "statementCommand": "#check @",
+  "specificationCommand": "#print",
+  "specifications": [
+    "FourColorStrengthening.GraphEncoding",
+    "FourColorStrengthening.GraphEncoding.toSimpleGraph",
+    "FourColorStrengthening.GraphEncoding.decode",
+    "FourColorStrengthening.Valid4",
+    "FourColorStrengthening.check4",
+    "FourColorStrengthening.candidates",
+    "FourColorStrengthening.solve4",
+    "FourColorStrengthening.ProperOn",
+    "FourColorStrengthening.usedAt",
+    "FourColorStrengthening.extendOne",
+    "FourColorStrengthening.Admissible",
+    "FourColorStrengthening.extendAlong",
+    "FourColorStudy.IsPlaneEmbeddable",
+    "FourColorStudy.GraphFourColorStatement"
+  ],
+  "theorems": [
+    {
+      "name": "FourColorStrengthening.GraphEncoding.adj_of_mem",
+      "module": "FourColorStrengthening.GraphEncoding",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.check4_spec",
+      "module": "FourColorStrengthening.Checker",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.mem_candidates",
+      "module": "FourColorStrengthening.Solver",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.candidates_length",
+      "module": "FourColorStrengthening.Solver",
+      "claimClass": "VERIFIED_COMPLEXITY",
+      "scope": "Exact enumeration length only"
+    },
+    {
+      "name": "FourColorStrengthening.solve4_sound",
+      "module": "FourColorStrengthening.Correctness",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.solve4_complete",
+      "module": "FourColorStrengthening.Correctness",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.solve4_none_iff",
+      "module": "FourColorStrengthening.Correctness",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.encodeColors_valid",
+      "module": "FourColorStrengthening.Correctness",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.valid4_exists_iff_colorable",
+      "module": "FourColorStrengthening.Correctness",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.solve4_none_iff_not_colorable",
+      "module": "FourColorStrengthening.Correctness",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.mem_usedAt",
+      "module": "FourColorStrengthening.Precoloring",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.usedAt_card_le",
+      "module": "FourColorStrengthening.Precoloring",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.exists_unused_iff",
+      "module": "FourColorStrengthening.Precoloring",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.update_properOn_insert",
+      "module": "FourColorStrengthening.Precoloring",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.extend_one_iff",
+      "module": "FourColorStrengthening.Precoloring",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.extendOne_sound",
+      "module": "FourColorStrengthening.Precoloring",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.extendOne_complete",
+      "module": "FourColorStrengthening.Precoloring",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.extendOne_of_at_most_three",
+      "module": "FourColorStrengthening.Precoloring",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.extendAlong_of_admissible",
+      "module": "FourColorStrengthening.Precoloring",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.BoundaryExamples.star_precolor_is_proper",
+      "module": "FourColorStrengthening.BoundaryExamples",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.BoundaryExamples.star_all_four_obstruction",
+      "module": "FourColorStrengthening.BoundaryExamples",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.BoundaryExamples.star_executable_boundary",
+      "module": "FourColorStrengthening.BoundaryExamples",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStrengthening.solve4_planar",
+      "module": "FourColorStrengthening.PlaneGuarantee",
+      "claimClass": "VERIFIED_ALGORITHM"
+    },
+    {
+      "name": "FourColorStudy.fourColorGraph",
+      "module": "FourColorStudy.GraphFinal",
+      "claimClass": "VERIFIED_BASELINE"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+.lake/
+.scratch/
+release/
+reports/runs/
+paper/build/
+paper/*.aux
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+
+paper/*.pdf
+paper/*.xdv

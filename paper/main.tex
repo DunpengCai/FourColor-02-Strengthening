@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont[Scale=MatchLowercase]{Latin Modern Mono}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\D}[1]{\texttt{#1}}
+\title{Executable Four-Color Search and Precoloring Extension in Lean 4}
+\author{FourColorStrengthening project}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We implement a finite exhaustive search that returns a certificate of
+four-colorability for a finite simple graph or determines that no certificate
+exists. Its Lean proofs relate the executable checker to Mathlib vertex
+coloring. A fixed geometric Four-Color Theorem gives success on encoded graphs
+with a plane embedding. For a partial coloring on a prescribed vertex set, we
+characterize one-vertex extension by the number of distinct occupied colors.
+An executable extension preserves the assigned colors. It also succeeds along
+any supplied fresh-vertex order satisfying a local neighbor bound. A star
+witnesses failure when every palette color is occupied by the center's assigned
+neighbors.
+\end{abstract}
+
+\section{Graph representation and search}
+
+An encoded graph has vertex set $\mathrm{Fin}(n)$ and an edge list $E$ with
+distinct, bounded endpoints. Its Mathlib adjacency is
+\[
+  u\sim v \quad\Longleftrightarrow\quad
+   (u,v)\in E\ \lor\ (v,u)\in E .
+\]
+This representation permits repeated edges and keeps isolated vertices through
+the vertex count. A list $c$ is a valid certificate when
+\[
+  |c|=n,\qquad
+  c_i\in\{0,1,2,3\}\ (0\le i<n),\qquad
+  c_u\ne c_v\ ((u,v)\in E).
+\]
+The decoder rejects a loop or out-of-range endpoint. The Boolean checker
+tests the three certificate conditions, using optional list indexing at each
+edge endpoint. At the specified certificate length, both lookups succeed.
+
+The search forms all length-$n$ sequences in palette order by recursively
+prefixing each color to every shorter sequence. The recursion reaches the
+singleton list containing the empty sequence. It then searches for the first
+sequence that passes the checker. Membership in the enumeration is
+equivalent to having the required length and palette. Any returned list
+passes the checker. If a valid list exists, the enumeration contains it, so
+the search cannot return the empty option. A valid list yields a Mathlib
+coloring by bounded index lookup, and conversely a Mathlib coloring yields
+a valid list by tabulating its values on the vertex type. Hence
+\[
+  \D{solve4}(G)=\D{none}\quad\Longleftrightarrow\quad
+  \neg\,G.\D{Colorable}(4).
+\]
+
+The Lean cardinality theorem gives exactly $4^n$ entries in the enumeration.
+Thus the search can test $4^n$ certificates, as happens in the absence of a
+valid one. In an informal unit-cost linked-list model with $m=|E|$, each
+check costs at most $O(1+n+mn)$ because it traverses the certificate and
+performs two indexed lookups per edge. The enumeration and tests give the
+conservative upper bound $O(4^n(1+n+mn))$ in that model. The formal result
+concerns the number of entries. Allocation and machine execution costs
+lie outside its scope.
+
+\section{Geometric planar success}
+
+The baseline \D{FourColorStudy.fourColorGraph}
+proves that a finite graph with an embedding in the real plane has a valid
+four-coloring \cite{baseline}. It reuses the map formalization of
+Barish \cite{barish} and ultimately the configurations of Robertson,
+Sanders, Seymour, and Thomas \cite{rsst}. Here its hypothesis is the
+inherited Lean predicate \D{IsPlaneEmbeddable} applied to the graph
+associated with the encoding. Apply the existence theorem, tabulate its
+witness, and invoke completeness of the executable search. This yields a
+returned certificate accepted by the checker. The CLI needs the edge list
+alone. It evaluates the search for every decoded graph and makes no
+planarity classification.
+
+\section{Extending a prescribed partial coloring}
+
+Fix a simple graph $G$ with decidable adjacency and a palette of size $q$.
+A function $\gamma:V\to\mathrm{Fin}(q)$ is proper on $S$ if each edge
+with both endpoints in the finite set $S$ has different endpoint colors.
+The values of $\gamma$ outside $S$ impose no constraints. For $x\notin S$,
+the occupied set is
+\[
+  U(x,S,\gamma)=\{\gamma(u):u\in S,\ x\sim u\}.
+\]
+If $\gamma$ is proper on $S$, an extension on $S\cup\{x\}$ exists
+precisely when $|U(x,S,\gamma)|<q$. For necessity, the extension's value
+at $x$ must lie outside $U$. For sufficiency, choose a color outside
+$U$ and update only $x$. Edges within $S$ preserve their colors,
+and each new edge finishes at an assigned neighbor whose color differs.
+The executable \D{extendOne} searches $\mathrm{Fin}(q)$ in index order
+and implements that update.
+
+Since $|U|$ is bounded by the number of assigned neighbors, at most
+three assigned neighbors suffice when $q=4$. The stronger occupied-color
+criterion still permits a fourth neighbor whose color repeats.
+Figure~\ref{fig:star} shows both outcomes. The corresponding Lean
+fixture checks the two executable results and proves the obstruction
+for the first precoloring.
+
+\input{boundary-figure.tex}
+
+For a supplied list $(x_1,\dots,x_r)$, assume each $x_i$
+is fresh and has fewer than $q$ neighbors in
+$S\cup\{x_1,\dots,x_{i-1}\}$. Induction over the list gives a witness
+returned by \D{extendAlong}, with properness on the final assigned set
+and agreement on $S$. The hypothesis may hold for a chosen ordering even
+when individual graph degrees are larger. The result assumes an order;
+the program does not compute one.
+
+\section{Execution and verification}
+
+The example runner calls the solver on the empty graph, a disconnected
+graph with an isolated vertex, $K_4$, $K_5$, $K_{3,3}$, and a six-vertex
+greedy trap. On the greedy trap, first-fit with vertices in index order
+uses five colors, while exhaustive search can return
+$(0,1,2,3,1,0)$. The star result uses kernel reduction for the bounded
+example. The CI-style PowerShell runner checks the CLI's output, prints
+the full statements and transitive axioms, compares the printed axioms
+with a second collector, and replays the reported proof modules. The
+commit-specific verification report records which checks actually ran.
+It also documents the pinned Lean 4 and Mathlib inputs and dependency
+origins. The proof audit allows \D{propext}, \D{Classical.choice},
+and \D{Quot.sound}. The search and certificate checker compute from
+decidable edge and palette tests.
+
+\smallskip
+
+\noindent
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}X@{}}
+\toprule
+Claim & Lean declaration (namespace prefix omitted)\\
+\midrule
+Checker equivalence & \D{check4\_spec}\\
+Search soundness and completeness & \D{solve4\_sound}, \D{solve4\_complete}\\
+Mathlib failure equivalence & \D{solve4\_none\_iff\_not\_colorable}\\
+Planar success & \D{solve4\_planar}\\
+Exact enumeration length & \D{candidates\_length}\\
+One-step extension criterion & \D{extend\_one\_iff}\\
+Ordered extension & \D{extendAlong\_of\_admissible}\\
+Obstruction and executable star boundary & \D{star\_all\_four\_obstruction}, \D{star\_executable\_boundary} (in \D{BoundaryExamples})\\
+\bottomrule
+\end{tabularx}
+
+\section{Literature and scope}
+
+Inoue et al.\ report $O(n\log n)$ coloring by reducing many
+configurations per step in their near-linear coloring preprint \cite{nearlinear}.
+Their accompanying C++ code enumerates and combines cartwheels with
+discharging rules for the paper's appendix checks \cite{checks}.
+Their follow-up applies recursive divisions
+and tabulation to implement the relevant Kempe changes in linear
+word-RAM time overall \cite{linear}. The formal contribution here is
+the executable exhaustive baseline and the prescribed-boundary
+extension interface. Formal verification of the faster algorithms
+and a machine-level cost analysis remain open in this project.
+
+\smallskip
+\noindent\textbf{Acknowledgments.}
+OpenAI Codex assisted with implementation, proof development, and drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{baseline}
+FourColorStudy contributors.
+\emph{FourColorStudy}.
+Source snapshot \href{https://github.com/DunpengCai/FourColorStudy/tree/aef0979891997ebd3be6a6b8de81eba5ae83a4e5}{\texttt{aef0979891997ebd3be6a6b8de81eba5ae83a4e5}}.
+
+\bibitem{barish}
+R. D. Barish.
+\emph{FourColorTheorem-Lean4}.
+Source snapshot \href{https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4/tree/20fa34599f5189dd569d96dd22f306c94ab1c446}{\texttt{20fa34599f5189dd569d96dd22f306c94ab1c446}}.
+
+\bibitem{rsst}
+N. Robertson, D. P. Sanders, P. D. Seymour, and R. Thomas.
+The Four-Colour Theorem.
+\emph{Journal of Combinatorial Theory, Series B}, 70(1):2--44, 1997.
+\url{https://thomas.math.gatech.edu/PAP/fc.pdf}.
+
+\bibitem{nearlinear}
+Y. Inoue, K. Kawarabayashi, A. Miyashita, B. Mohar, C. Thomassen, and M. Thorup.
+The Four Color Theorem with Linearly Many Reducible Configurations and Near-Linear Time Coloring.
+arXiv:2603.24880v3, revised 1 October 2026.
+\url{https://arxiv.org/abs/2603.24880v3}.
+
+\bibitem{checks}
+Near-linear Four-Color Theorem authors.
+\emph{Computer checks}.
+Source snapshot \href{https://github.com/near-linear-4ct/computer-checks/tree/6cb85666ce89cf8bd813132e4c5dd56053e367a5}{\texttt{6cb85666ce89cf8bd813132e4c5dd56053e367a5}}.
+
+\bibitem{linear}
+Y. Inoue, K. Kawarabayashi, A. Miyashita, B. Mohar, C. Thomassen, and M. Thorup.
+Four-Coloring Planar Graphs in Linear Time.
+arXiv:2610.39753v1, posted 29 October 2026.
+\url{https://arxiv.org/abs/2610.39753v1}.
+\end{thebibliography}
+
+\end{document}

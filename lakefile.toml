@@ -1,0 +1,10 @@
+name = "FourColorStrengthening"
+version = "0.1.0"
+defaultTargets = ["FourColorStrengthening"]
+
+[[require]]
+name = "FourColorStudy"
+path = "vendor/FourColorStudy"
+
+[[lean_lib]]
+name = "FourColorStrengthening"
